@@ -1,0 +1,48 @@
+/* Add Task Form */
+.task-input-section {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.task-input-section input[type="text"] {
+  padding: 10px;
+  width: 300px;          /* adjust as needed */
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  margin-right: 10px;
+  font-size: 16px;
+}
+
+.task-input-section button {
+  padding: 10px 20px;
+  background-color: #28a745;  /* green button */
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.task-input-section button:hover {
+  background-color: #218838;
+}
+
+/* Responsive for small screens */
+@media (max-width: 500px) {
+  .task-input-section {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .task-input-section input[type="text"] {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .task-input-section button {
+    width: 100%;
+  }
+}

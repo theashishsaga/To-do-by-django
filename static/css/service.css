@@ -1,0 +1,44 @@
+/* Container styling */
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+/* Services section */
+.services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+/* Each service box */
+.service-box {
+  flex: 1 1 45%; /* responsive 2 columns */
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Hover effect */
+.service-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Service title */
+.service-box h3 {
+  margin-top: 0;
+  color: #333;
+}
+
+/* Service description */
+.service-box p {
+  color: #555;
+  line-height: 1.6;
+}

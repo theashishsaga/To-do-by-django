@@ -1,0 +1,106 @@
+/* Page specific for About Us */
+.about-page .container {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+  animation: fadeCard 0.8s ease;
+}
+
+@keyframes fadeCard {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Heading styles */
+.about-page .page-title {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+  color: #1f2937;
+}
+
+.about-page .lead {
+  font-size: 1.2rem;
+  color: #374151;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+/* Images section */
+.about-images {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.about-images .about-img {
+  width: calc(33% - 10px);
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.about-images .about-img:hover {
+  transform: scale(1.05);
+}
+
+/* Mission & Vision */
+.mission-vision {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.mission-vision .box {
+  flex: 1;
+  background: #f3f4f6;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.mission-vision h3 {
+  margin-bottom: 10px;
+  color: #111827;
+}
+
+/* Team Section */
+.team {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.team-member {
+  flex: 1;
+  text-align: center;
+  background: #f9fafb;
+  border-radius: 12px;
+  padding: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.team-member:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.team-member img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 10px;
+}
+
+.team-member h4 {
+  margin: 10px 0 5px;
+  color: #111827;
+}
+
+.team-member p {
+  color: #6b7280;
+  font-size: 0.9rem;
+}

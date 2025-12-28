@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}About Us{% endblock %}
+
+{% block content %}
+<div class="about-page">
+  <div class="container mt-4">
+    <!-- Heading -->
+    <h1 class="page-title">About Us</h1>
+    <p class="lead">
+      Welcome to Todo App! We are dedicated to helping you manage your daily tasks efficiently.
+      Our mission is to boost your productivity and simplify task management.
+    </p>
+
+    <!-- Image section -->
+    {% comment %} <div class="about-images">
+      <img src="{% static 'images/team1.jpg' %}" alt="Team member" class="about-img">
+      <img src="{% static 'images/team2.jpg' %}" alt="Team member" class="about-img">
+      <img src="{% static 'images/team3.jpg' %}" alt="Team member" class="about-img">
+    </div> {% endcomment %}
+
+    <!-- Our Story -->
+    <h2>Our Story</h2>
+    <p>
+      Todo App started with a simple idea: make task management fun and efficient. 
+      We believe that organized work leads to a productive life. 
+      Our team works tirelessly to bring new features that help you track, complete, and enjoy your daily tasks.
+    </p>
+
+    <!-- Mission and Vision -->
+    <div class="mission-vision">
+      <div class="box">
+        <h3>Our Mission</h3>
+        <p>To empower individuals to manage their tasks effectively and stay productive every day.</p>
+      </div>
+      <div class="box">
+        <h3>Our Vision</h3>
+        <p>To become the most user-friendly task management platform worldwide.</p>
+      </div>
+    </div>
+
+    <!-- Team Section -->
+    <h2>Meet The CEO</h2>
+    <div class="team">
+      <div class="team-member">
+        <img src="{% static 'photo/ashish.jpg' %}" alt="Founder" height="200px" width="200px" class="team-img">
+        <h4>Ashish Ranjan</h4>
+        <p>Founder & CEO</p>
+      </div>
+     
+    </div>
+
+  </div>
+</div>
+{% endblock %}

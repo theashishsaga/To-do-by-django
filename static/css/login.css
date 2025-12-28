@@ -1,0 +1,64 @@
+/* Container card */
+.login-card {
+  background-color: #111;          /* Black background */
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+  color: #fff;
+  transition: all 0.3s ease;
+}
+
+/* Card hover effect (optional) */
+.login-card:hover {
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7);
+  transform: translateY(-2px);
+}
+
+/* Heading */
+.login-card h3 {
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* Labels */
+.login-card label {
+  color: #ccc;
+  font-weight: 500;
+}
+
+/* Inputs */
+.login-card input {
+  background: #222;
+  border: 1px solid #444;
+  color: #fff;
+  border-radius: 6px;
+}
+
+.login-card input:focus {
+  background: #222;
+  border-color: #0d6efd;
+  color: #fff;
+  box-shadow: none;
+}
+
+/* Button */
+.login-card button {
+  margin-top: 10px;
+  font-weight: 500;
+  background-color: #0d6efd;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.login-card button:hover {
+  background-color: #0056b3;
+  transform: translateY(-1px);
+}
+
+/* Center container */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 70vh; /* adjust based on your page */
+}

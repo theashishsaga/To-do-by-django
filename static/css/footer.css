@@ -1,0 +1,63 @@
+/* FOOTER BASE */
+
+footer {
+  background-color: #111;
+  color: #ffffff;
+  padding: 20px 0;
+  box-shadow: 0 -5px 15px rgba(0,0,0,0.3); /* optional */
+}
+
+/* Headings */
+footer h5 {
+  color: #ffc107; /* Yellow headings */
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* Links */
+footer a {
+  color: #ddd;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+footer a:hover {
+  color: #ffc107;
+  text-decoration: underline;
+}
+
+/* Social Icons */
+footer .bi {
+  font-size: 1.2rem;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+footer .bi:hover {
+  color: #ffc107;
+  transform: scale(1.2);
+}
+
+/* Horizontal rule */
+footer hr {
+  border-top: 1px solid #333;
+}
+
+/* Bottom text */
+footer p {
+  margin: 0;
+  font-size: 0.85rem;
+}
+main {
+  min-height: calc(85vh - 70px); /* 100vh = full viewport height, minus navbar height */
+  padding: 20px;
+  background-color: #f8f9fa; /* optional */
+}
+
+
+/* Responsive adjustments */
+@media (max-width: 767px) {
+  footer .text-end {
+    text-align: left !important;
+    margin-top: 10px;
+  }
+}

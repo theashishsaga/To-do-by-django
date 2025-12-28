@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block title %}to_do_app{% endblock title %}
+
+{% block content %}
+
+<!-- 🔹 ADD TASK SECTION -->
+<div class="task-input-section mb-4">
+  <form method="post" action="{% url 'add_task' %}" class="d-flex gap-2">
+    {% csrf_token %}
+    <input
+      type="text"
+      name="task"
+      placeholder="Enter a new task"
+      class="form-control"
+      required
+    >
+    <button type="submit" class="btn btn-primary">Add Task</button>
+  </form>
+</div>
+
+<!-- 🔹 TASK TABLE -->
+<table class="table table-bordered table-striped">
+  <thead class="table-dark">
+    <tr>
+      <th>S.No.</th>
+      <th>Task</th>
+      <th>Edit</th>
+      <th>Delete</th>
+      <th>Completed</th>
+      <th>Created At</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {% for task in tasks %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+
+        <td>
+          {% if task.is_completed %}
+            <del>{{ task.task }}</del>
+          {% else %}
+            {{ task.task }}
+          {% endif %}
+        </td>
+
+        <td>
+          <a href="{% url 'edit_task' task.id %}" class="btn btn-sm btn-warning">
+            Edit
+          </a>
+        </td>
+
+        <td>
+          <a href="{% url 'delete_task' task.id %}"
+             class="btn btn-sm btn-danger"
+             onclick="return confirm('Are you sure?')">
+            Delete
+          </a>
+        </td>
+
+        <td class="text-center">
+          <form method="post"
+                action="{% url 'toggle_task' task.id %}?page={{ tasks.number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}">
+            {% csrf_token %}
+            <input type="checkbox"
+                   onchange="this.form.submit()"
+                   {% if task.is_completed %}checked{% endif %}>
+          </form>
+        </td>
+
+        <td>{{ task.created_at }}</td>
+      </tr>
+
+    {% empty %}
+      <tr>
+        <td colspan="6" class="text-center text-danger fw-bold">
+          No tasks found
+        </td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<!-- 🔹 PAGINATION -->
+<nav aria-label="Page navigation">
+  <ul class="pagination justify-content-center">
+
+    {% if tasks.has_previous %}
+      <li class="page-item">
+        <a class="page-link"
+           href="?page={{ tasks.previous_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}">
+          Previous
+        </a>
+      </li>
+    {% else %}
+      <li class="page-item disabled">
+        <span class="page-link">Previous</span>
+      </li>
+    {% endif %}
+
+    {% for num in tasks.paginator.page_range %}
+      {% if tasks.number == num %}
+        <li class="page-item active">
+          <span class="page-link">{{ num }}</span>
+        </li>
+      {% else %}
+        <li class="page-item">
+          <a class="page-link"
+             href="?page={{ num }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}">
+            {{ num }}
+          </a>
+        </li>
+      {% endif %}
+    {% endfor %}
+
+    {% if tasks.has_next %}
+      <li class="page-item">
+        <a class="page-link"
+           href="?page={{ tasks.next_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}">
+          Next
+        </a>
+      </li>
+    {% else %}
+      <li class="page-item disabled">
+        <span class="page-link">Next</span>
+      </li>
+    {% endif %}
+
+  </ul>
+</nav>
+
+{% endblock content %}
